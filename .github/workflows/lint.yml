@@ -1,0 +1,70 @@
+# Lint Lizard - GitHub Actions Example
+# This file demonstrates how to integrate Lint Lizard into your GitHub Actions CI/CD pipeline
+
+name: Code Quality
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+  push:
+    branches: [ main ]
+
+jobs:
+  lint:
+    name: Lint Code
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Run Lint Lizard
+        uses: docker://lint-lizard:latest
+        with:
+          args: --format console --format junit --format json .
+      
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: lint-results
+          path: lint-results/
+      
+      - name: Publish test results
+        if: always()
+        uses: EnricoMi/publish-unit-test-result-action@v2
+        with:
+          files: lint-results/junit.xml
+          check_name: Lint Results
+
+  lint-non-blocking:
+    name: Lint Code (Warnings Only)
+    runs-on: ubuntu-latest
+    continue-on-error: true  # Non-blocking mode
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Run Lint Lizard (non-blocking)
+        uses: docker://lint-lizard:latest
+        with:
+          args: --mode non-blocking --format console .
+
+  lint-ansible:
+    name: Lint Ansible Files
+    runs-on: ubuntu-latest
+    if: contains(github.event.head_commit.message, 'ansible') || contains(github.event.pull_request.title, 'ansible')
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Run Lint Lizard on Ansible files
+        uses: docker://lint-lizard:latest
+        with:
+          args: --type ansible --config .lint-lizard.yml ./playbooks
+
+# Local development example
+# Run this locally before pushing:
+# docker run --rm -v $(pwd):/workspace lint-lizard:latest .

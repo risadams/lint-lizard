@@ -31,7 +31,15 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+The implementation MUST satisfy the Lint Lizard Constitution. Verify at minimum:
+
+- Supported linters only: ansible-lint, shellcheck, markdownlint (v1.0 scope)
+- Reporting outputs: console + JUnit XML and/or JSON (stable schema)
+- Offline readiness: no network calls; dependencies vendored/containerized
+- Runtime budget: typical run adds < 2 minutes to pipeline
+- Modes: blocking and non-blocking execution supported and documented
+- Local dev: runnable on Windows and WSL2
+- CI: runnable on standard GitLab Runner via Docker image
 
 ## Project Structure
 

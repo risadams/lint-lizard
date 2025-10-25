@@ -69,6 +69,13 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] T008 Configure error handling and logging infrastructure
 - [ ] T009 Setup environment configuration management
 
+Constitution-aligned checks to include here when applicable:
+
+- [ ] Verify offline operation (no network calls during lint runs)
+- [ ] Ensure outputs include console and JUnit XML and/or JSON artifacts
+- [ ] Validate runnable on Windows and WSL2 locally
+- [ ] Validate GitLab CI job using standard runner Docker image
+
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
 ---

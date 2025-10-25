@@ -1,0 +1,75 @@
+# Lint Lizard Configuration Example
+#
+# This file demonstrates all available configuration options for Lint Lizard.
+# Place this file in your repository root as `.lint-lizard.yml` to customize
+# linting behavior for your project.
+#
+# All settings are optional - if omitted, defaults will be used.
+
+# Execution mode: how to handle linting failures
+# - blocking: Exit with code 1 on lint failures (recommended for CI/CD)
+# - non-blocking: Always exit with code 0 (warnings only)
+execution_mode: blocking
+
+# Strict mode: treat warnings as errors
+# When true, any issue (ERROR, WARNING, or INFO) will cause failure in blocking mode
+# When false, only ERROR severity issues cause failure
+strict_mode: false
+
+# Timeout in seconds for each linter
+# If a linter takes longer than this, it will be killed and reported as a system error
+timeout_seconds: 60
+
+# Enable colored output
+# Auto-detected based on TTY, but can be forced on/off
+color_output: true
+
+# Enabled linters (optional)
+# If specified, only these linters will run
+# If omitted, all linters run (ansible-lint, shellcheck, markdownlint)
+enabled_linters:
+  - ansible-lint
+  - shellcheck
+  - markdownlint
+
+# Disabled rules per linter
+# Specify rules to skip for each linter
+disabled_rules:
+  # Ansible-lint rules to disable
+  ansible-lint:
+    - yaml[line-length]        # Allow long lines in YAML
+    - name[casing]              # Don't enforce task name casing
+    - fqcn[action-core]         # Allow non-FQCN for core modules
+    
+  # ShellCheck rules to disable (SC codes)
+  shellcheck:
+    - SC2086                    # Allow unquoted variables
+    - SC2034                    # Allow unused variables
+    - SC1091                    # Don't check sourced files
+    
+  # Markdownlint rules to disable (MD codes)
+  markdownlint:
+    - MD013                     # Allow long lines
+    - MD033                     # Allow inline HTML
+    - MD041                     # First line doesn't need to be H1
+
+# Output formats (not yet implemented - placeholder for future)
+# output_formats:
+#   - console
+#   - junit
+#   - json
+
+# Output directory for artifacts (not yet implemented - placeholder for future)
+# output_dir: ./lint-results
+
+# File patterns to include/exclude (not yet implemented - placeholder for future)
+# file_patterns:
+#   include:
+#     - "**/*.yml"
+#     - "**/*.yaml"
+#     - "**/*.sh"
+#     - "**/*.md"
+#   exclude:
+#     - "**/node_modules/**"
+#     - "**/vendor/**"
+#     - "**/.git/**"

@@ -84,11 +84,13 @@
 
 ### Functional Requirements
 
-- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
-- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
-- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-001**: System MUST run supported linters (ansible-lint, shellcheck, markdownlint)
+  and aggregate results into console and JUnit XML and/or JSON outputs.
+- **FR-002**: System MUST support both blocking and non-blocking execution modes.
+- **FR-003**: System MUST be runnable in GitLab CI/CD (standard runner) and locally on
+  Windows or WSL2.
+- **FR-004**: Configuration MUST be optional; when present, read `.lint-lizard.yml`.
+- **FR-005**: System MUST operate offline without requiring internet access.
 
 *Example of marking unclear requirements:*
 
@@ -109,7 +111,7 @@
 
 ### Measurable Outcomes
 
-- **SC-001**: [Measurable metric, e.g., "Users can complete account creation in under 2 minutes"]
-- **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
-- **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
-- **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+- **SC-001**: Integration into a GitLab pipeline takes less than 5 minutes.
+- **SC-002**: Typical pipeline execution adds less than 2 minutes.
+- **SC-003**: Zero false positives under default rules in sample repository.
+- **SC-004**: Developers report actionable, line-level feedback for issues detected.

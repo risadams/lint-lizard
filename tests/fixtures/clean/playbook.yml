@@ -1,0 +1,62 @@
+---
+# Clean Ansible Playbook - Should produce ZERO linting issues
+# This playbook follows all ansible-lint best practices
+
+- name: Configure web servers
+  hosts: webservers
+  become: true
+  gather_facts: true
+  
+  vars:
+    nginx_port: 80
+    app_directory: /var/www/html
+  
+  tasks:
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+      when: ansible_os_family == "Debian"
+    
+    - name: Install nginx
+      ansible.builtin.package:
+        name: nginx
+        state: present
+    
+    - name: Create application directory
+      ansible.builtin.file:
+        path: "{{ app_directory }}"
+        state: directory
+        owner: www-data
+        group: www-data
+        mode: '0755'
+    
+    - name: Deploy application files
+      ansible.builtin.copy:
+        src: files/index.html
+        dest: "{{ app_directory }}/index.html"
+        owner: www-data
+        group: www-data
+        mode: '0644'
+      notify: Reload nginx
+    
+    - name: Configure nginx
+      ansible.builtin.template:
+        src: templates/nginx.conf.j2
+        dest: /etc/nginx/sites-available/default
+        owner: root
+        group: root
+        mode: '0644'
+      notify: Reload nginx
+    
+    - name: Ensure nginx is started and enabled
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+  
+  handlers:
+    - name: Reload nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded

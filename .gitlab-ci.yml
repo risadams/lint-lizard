@@ -1,0 +1,60 @@
+# Lint Lizard - GitLab CI Example
+# This file demonstrates how to integrate Lint Lizard into your GitLab CI/CD pipeline
+
+stages:
+  - lint
+
+# Basic linting job with default configuration
+lint:code:
+  stage: lint
+  image: lint-lizard:latest
+  script:
+    - lint-lizard --format console --format junit --format json .
+  allow_failure: false  # Blocking mode - fail pipeline on linting issues
+  artifacts:
+    reports:
+      junit: lint-results/junit.xml
+    paths:
+      - lint-results/
+    expire_in: 1 week
+  only:
+    - merge_requests
+    - main
+
+# Alternative: Non-blocking mode (warnings only)
+lint:code:warnings:
+  stage: lint
+  image: lint-lizard:latest
+  script:
+    - lint-lizard --mode non-blocking --format console --format junit --format json .
+  allow_failure: true  # Non-blocking mode - don't fail pipeline
+  artifacts:
+    reports:
+      junit: lint-results/junit.xml
+    paths:
+      - lint-results/
+    expire_in: 1 week
+  only:
+    - merge_requests
+
+# Advanced: Custom configuration with specific file types
+lint:ansible:
+  stage: lint
+  image: lint-lizard:latest
+  script:
+    - lint-lizard --type ansible --format console --format junit --config .lint-lizard.yml ./playbooks
+  allow_failure: false
+  artifacts:
+    reports:
+      junit: lint-results/junit.xml
+    paths:
+      - lint-results/
+    expire_in: 1 week
+  only:
+    changes:
+      - "**/*.yml"
+      - "**/*.yaml"
+
+# Local development example
+# Run this locally before pushing:
+# docker run --rm -v $(pwd):/workspace lint-lizard:latest .
