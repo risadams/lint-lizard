@@ -1,0 +1,59 @@
+# .dockerignore for Lint Lizard
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+ENV/
+env/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+tests/
+
+# Documentation
+docs/
+*.md
+!README.md
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# CI/CD
+.gitlab-ci.yml
+.github/
+
+# Logs
+*.log
+*.log.*
+
+# Environment
+.env
+.env.*
+
+# Specs
+specs/
+.specify/
+
+# Build artifacts
+lint-results/
+coverage/

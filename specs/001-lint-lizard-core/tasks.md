@@ -22,14 +22,14 @@
 
 **Purpose**: Project initialization and basic Docker/Python structure
 
-- [ ] T001 Create project directory structure: src/lint_lizard/, tests/unit/, tests/integration/, tests/fixtures/
-- [ ] T002 Initialize Python project with pyproject.toml (Python 3.11, Click 8.1.7+, PyYAML 6.0.1+, colorama 0.4.6+, junitparser 3.1.0+)
-- [ ] T003 [P] Create Dockerfile with Alpine Linux base and linter installations (ansible-lint 6.22.1, shellcheck 0.9.0, markdownlint-cli 0.37.0)
-- [ ] T004 [P] Configure pytest with pytest-docker for integration tests in pyproject.toml
-- [ ] T005 [P] Create .gitlab-ci.yml example showing Lint Lizard job integration with GitLab CI/CD
-- [ ] T005a [P] Create .github-ci.yml example showing Lint Lizard job integration with GitHub Actions
-- [ ] T006 [P] Create README.md with installation, usage, and GitLab CI integration examples
-- [ ] T007 [P] Create test fixtures: tests/fixtures/sample-playbook.yml (valid Ansible), tests/fixtures/sample-script.sh (valid Bash), tests/fixtures/sample-doc.md (valid Markdown)
+- [X] T001 Create project directory structure: src/lint_lizard/, tests/unit/, tests/integration/, tests/fixtures/
+- [X] T002 Initialize Python project with pyproject.toml (Python 3.11, Click 8.1.7+, PyYAML 6.0.1+, colorama 0.4.6+, junitparser 3.1.0+)
+- [X] T003 [P] Create Dockerfile with Alpine Linux base and linter installations (ansible-lint 6.22.1, shellcheck 0.9.0, markdownlint-cli 0.37.0)
+- [X] T004 [P] Configure pytest with pytest-docker for integration tests in pyproject.toml
+- [X] T005 [P] Create .gitlab-ci.yml example showing Lint Lizard job integration with GitLab CI/CD
+- [X] T005a [P] Create .github-ci.yml example showing Lint Lizard job integration with GitHub Actions
+- [X] T006 [P] Create README.md with installation, usage, and GitLab CI integration examples
+- [X] T007 [P] Create test fixtures: tests/fixtures/sample-playbook.yml (valid Ansible), tests/fixtures/sample-script.sh (valid Bash), tests/fixtures/sample-doc.md (valid Markdown)
 
 ---
 
@@ -39,20 +39,20 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T008 [P] Create LintingIssue dataclass in src/lint_lizard/models.py with validation (**post_init** for line >= 1)
-- [ ] T009 [P] Create Severity enum (ERROR, WARNING, INFO) in src/lint_lizard/models.py
-- [ ] T010 [P] Create ExecutionMode enum (BLOCKING, NON_BLOCKING) in src/lint_lizard/models.py
-- [ ] T011 [P] Create ExitCode enum (SUCCESS=0, LINT_FAILURE=1, CONFIG_ERROR=2, SYSTEM_ERROR=3) in src/lint_lizard/models.py
-- [ ] T012 [P] Create LinterStatus enum (SUCCESS, FAILED, TIMEOUT, SKIPPED) in src/lint_lizard/models.py
-- [ ] T013 Create Configuration dataclass in src/lint_lizard/models.py with defaults per data-model.md
-- [ ] T014 Create ExecutionResult dataclass in src/lint_lizard/models.py
-- [ ] T015 Create LinterResult dataclass in src/lint_lizard/models.py
-- [ ] T016 Implement YAML config loader in src/lint_lizard/config.py with validation (malformed YAML detection, exit code 2)
-- [ ] T017 Implement upward config search in src/lint_lizard/config.py (traverse from target dir to .git or filesystem root)
-- [ ] T018 [P] Implement Ansible file detector in src/lint_lizard/detectors/ansible.py (content-based keyword scan: hosts:, tasks:, roles:, playbook:)
-- [ ] T019 [P] Implement shell script detector in src/lint_lizard/detectors/shell.py (extension-based: .sh, .bash)
-- [ ] T020 [P] Implement Markdown detector in src/lint_lizard/detectors/markdown.py (extension-based: .md)
-- [ ] T021 Create LinterAdapter abstract base class in src/lint_lizard/linters/base.py
+- [X] T008 [P] Create LintingIssue dataclass in src/lint_lizard/models.py with validation (**post_init** for line >= 1)
+- [X] T009 [P] Create Severity enum (ERROR, WARNING, INFO) in src/lint_lizard/models.py
+- [X] T010 [P] Create ExecutionMode enum (BLOCKING, NON_BLOCKING) in src/lint_lizard/models.py
+- [X] T011 [P] Create ExitCode enum (SUCCESS=0, LINT_FAILURE=1, CONFIG_ERROR=2, SYSTEM_ERROR=3) in src/lint_lizard/models.py
+- [X] T012 [P] Create LinterStatus enum (SUCCESS, FAILED, TIMEOUT, SKIPPED) in src/lint_lizard/models.py
+- [X] T013 Create Configuration dataclass in src/lint_lizard/models.py with defaults per data-model.md
+- [X] T014 Create ExecutionResult dataclass in src/lint_lizard/models.py
+- [X] T015 Create LinterResult dataclass in src/lint_lizard/models.py
+- [X] T016 Implement YAML config loader in src/lint_lizard/config.py with validation (malformed YAML detection, exit code 2)
+- [X] T017 Implement upward config search in src/lint_lizard/config.py (traverse from target dir to .git or filesystem root)
+- [X] T018 [P] Implement Ansible file detector in src/lint_lizard/detectors/ansible.py (content-based keyword scan: hosts:, tasks:, roles:, playbook:)
+- [X] T019 [P] Implement shell script detector in src/lint_lizard/detectors/shell.py (extension-based: .sh, .bash)
+- [X] T020 [P] Implement Markdown detector in src/lint_lizard/detectors/markdown.py (extension-based: .md)
+- [X] T021 Create LinterAdapter abstract base class in src/lint_lizard/linters/base.py
 
 **Constitution-aligned foundational checks**:
 
@@ -71,20 +71,20 @@
 
 ### Implementation for User Story 1
 
-- [ ] T024 [P] [US1] Implement ansible-lint adapter in src/lint_lizard/linters/ansible_lint.py (subprocess.run with timeout, parse JSON output)
-- [ ] T025 [P] [US1] Implement shellcheck adapter in src/lint_lizard/linters/shellcheck.py (subprocess.run with timeout, parse JSON output)
-- [ ] T026 [P] [US1] Implement markdownlint adapter in src/lint_lizard/linters/markdownlint.py (subprocess.run with timeout, parse JSON output)
-- [ ] T027 [US1] Implement orchestrator in src/lint_lizard/orchestrator.py (file discovery, linter execution, result aggregation)
-- [ ] T028 [US1] Implement console formatter in src/lint_lizard/formatters/console.py with color support (colorama, TTY auto-detection)
-- [ ] T029 [US1] Implement Click-based CLI in src/lint_lizard/cli.py with TARGET_DIR argument and --mode option
-- [ ] T030 [US1] Add exit code logic to CLI (0=success or non-blocking, 1=lint failures in blocking mode, 2=config error, 3=system error)
-- [ ] T031 [US1] Add execution summary logging (files scanned, issues by severity, execution time) to orchestrator
-- [ ] T032 [US1] Add linter timeout handling in orchestrator (kill hung processes, report as system error per FR-016)
-- [ ] T033 [US1] Create integration test in tests/integration/test_cli.py (run CLI on fixtures, verify exit codes)
+- [X] T024 [P] [US1] Implement ansible-lint adapter in src/lint_lizard/linters/ansible_lint.py (subprocess.run with timeout, parse JSON output)
+- [X] T025 [P] [US1] Implement shellcheck adapter in src/lint_lizard/linters/shellcheck.py (subprocess.run with timeout, parse JSON output)
+- [X] T026 [P] [US1] Implement markdownlint adapter in src/lint_lizard/linters/markdownlint.py (subprocess.run with timeout, parse JSON output)
+- [X] T027 [US1] Implement orchestrator in src/lint_lizard/orchestrator.py (file discovery, linter execution, result aggregation)
+- [X] T028 [US1] Implement console formatter in src/lint_lizard/formatters/console.py with color support (colorama, TTY auto-detection)
+- [X] T029 [US1] Implement Click-based CLI in src/lint_lizard/cli.py with TARGET_DIR argument and --mode option
+- [X] T030 [US1] Add exit code logic to CLI (0=success or non-blocking, 1=lint failures in blocking mode, 2=config error, 3=system error)
+- [X] T031 [US1] Add execution summary logging (files scanned, issues by severity, execution time) to orchestrator
+- [X] T032 [US1] Add linter timeout handling in orchestrator (kill hung processes, report as system error per FR-016)
+- [X] T033 [US1] Create integration test in tests/integration/test_cli.py (run CLI on fixtures, verify exit codes)
 - [ ] T034 [US1] Verify GitLab CI example in .gitlab-ci.yml works with Docker image (manual validation or Docker-based test)
-- [ ] T034a [US1] Ensure linter adapters preserve original remediation hints in LintingIssue.message field
+- [X] T034a [US1] Ensure linter adapters preserve original remediation hints in LintingIssue.message field
 - [ ] T035 [US1] Verify Github Actions example in .github-ci.yml works with Docker image (manual validation or Docker-based test)
-- [ ] T035a [US1] Ensure linter adapters preserve original remediation hints in LintingIssue.message field
+- [X] T035a [US1] Ensure linter adapters preserve original remediation hints in LintingIssue.message field
 
 Or enhance existing T024-T026 descriptions to explicitly mention "preserve linter recommendations/hints in output"
 
@@ -100,14 +100,14 @@ Or enhance existing T024-T026 descriptions to explicitly mention "preserve linte
 
 ### Implementation for User Story 2
 
-- [ ] T035 [US2] Add --type filter option to CLI in src/lint_lizard/cli.py (limit to ansible/shell/markdown)
-- [ ] T036 [US2] Add --color/--no-color flags to CLI in src/lint_lizard/cli.py (override auto-detection)
-- [ ] T037 [US2] Implement color auto-detection in console formatter (check sys.stdout.isatty(), disable in non-TTY)
-- [ ] T038 [US2] Add directory-specific scanning to orchestrator (respect TARGET_DIR argument, only scan specified directory)
-- [ ] T039 [US2] Add offline verification to orchestrator (ensure no network calls during execution per FR-006)
-- [ ] T040 [US2] Enhance console formatter with file grouping and severity color-coding (ERROR=red, WARNING=yellow, INFO=blue)
-- [ ] T041 [US2] Create integration test in tests/integration/test_local_run.py (simulate Windows/WSL2 scenarios with fixtures)
-- [ ] T042 [US2] Update README.md with local development instructions (Docker Desktop on Windows, WSL2 setup, example commands)
+- [X] T035 [US2] Add --type filter option to CLI in src/lint_lizard/cli.py (limit to ansible/shell/markdown)
+- [X] T036 [US2] Add --color/--no-color flags to CLI in src/lint_lizard/cli.py (override auto-detection)
+- [X] T037 [US2] Implement color auto-detection in console formatter (check sys.stdout.isatty(), disable in non-TTY)
+- [X] T038 [US2] Add directory-specific scanning to orchestrator (respect TARGET_DIR argument, only scan specified directory)
+- [X] T039 [US2] Add offline verification to orchestrator (ensure no network calls during execution per FR-006)
+- [X] T040 [US2] Enhance console formatter with file grouping and severity color-coding (ERROR=red, WARNING=yellow, INFO=blue)
+- [X] T041 [US2] Create integration test in tests/integration/test_local_run.py (simulate Windows/WSL2 scenarios with fixtures)
+- [X] T042 [US2] Update README.md with local development instructions (Docker Desktop on Windows, WSL2 setup, example commands)
 
 **Checkpoint**: User Story 2 complete - Local development workflow functional on Windows and WSL2
 
@@ -121,15 +121,15 @@ Or enhance existing T024-T026 descriptions to explicitly mention "preserve linte
 
 ### Implementation for User Story 3
 
-- [ ] T043 [US3] Add enabled_linters configuration support to config.py (enable/disable specific linters)
-- [ ] T044 [US3] Add disabled_rules configuration support to config.py (per-linter rule exclusions)
-- [ ] T045 [US3] Add strict_mode configuration support to config.py (treat warnings as errors)
-- [ ] T046 [US3] Add --config CLI option in src/lint_lizard/cli.py (explicit config file path, bypass auto-discovery)
-- [ ] T047 [US3] Implement CLI argument override logic in config.py (CLI args take precedence over config file per edge cases)
-- [ ] T048 [US3] Add linter-specific rule passing in adapters (pass disabled_rules to ansible-lint, shellcheck, markdownlint)
-- [ ] T049 [US3] Add configuration validation error messages (point to YAML syntax issues, line numbers per SC-007)
-- [ ] T050 [US3] Create integration test in tests/integration/test_config.py (valid config, invalid config, CLI override scenarios)
-- [ ] T051 [US3] Create example .lint-lizard.yml in README.md and quickstart.md
+- [X] T043 [US3] Add enabled_linters configuration support to config.py (enable/disable specific linters)
+- [X] T044 [US3] Add disabled_rules configuration support to config.py (per-linter rule exclusions)
+- [X] T045 [US3] Add strict_mode configuration support to config.py (treat warnings as errors)
+- [X] T046 [US3] Add --config CLI option in src/lint_lizard/cli.py (explicit config file path, bypass auto-discovery)
+- [X] T047 [US3] Implement CLI argument override logic in config.py (CLI args take precedence over config file per edge cases)
+- [X] T048 [US3] Add linter-specific rule passing in adapters (pass disabled_rules to ansible-lint, shellcheck, markdownlint)
+- [X] T049 [US3] Add configuration validation error messages (point to YAML syntax issues, line numbers per SC-007)
+- [X] T050 [US3] Create integration test in tests/integration/test_config.py (valid config, invalid config, CLI override scenarios)
+- [X] T051 [US3] Create example .lint-lizard.yml in README.md and quickstart.md
 
 **Checkpoint**: User Story 3 complete - Configuration system functional with validation and override logic
 
@@ -143,15 +143,15 @@ Or enhance existing T024-T026 descriptions to explicitly mention "preserve linte
 
 ### Implementation for User Story 4
 
-- [ ] T052 [P] [US4] Implement JUnit XML formatter in src/lint_lizard/formatters/junit.py using junitparser library
-- [ ] T053 [P] [US4] Implement JSON formatter in src/lint_lizard/formatters/json.py with structured schema (file paths, line numbers, rule IDs, severity)
-- [ ] T054 [US4] Add --format CLI option in src/lint_lizard/cli.py (support multiple: console, junit, json)
-- [ ] T055 [US4] Add --output-dir CLI option in src/lint_lizard/cli.py (default: ./lint-results, create if missing)
-- [ ] T056 [US4] Implement output directory creation logic in orchestrator (mkdir if not exists, exit code 3 if fails per contracts)
-- [ ] T057 [US4] Wire multiple formatters to orchestrator (execute all requested formats in parallel)
-- [ ] T058 [US4] Write JUnit XML to {output-dir}/junit.xml and JSON to {output-dir}/results.json
-- [ ] T059 [US4] Create integration test in tests/integration/test_formatters.py (validate JUnit XML schema, JSON schema)
-- [ ] T060 [US4] Update .gitlab-ci.yml example with artifacts configuration (publish junit.xml to GitLab Test Reports)
+- [X] T052 [P] [US4] Implement JUnit XML formatter in src/lint_lizard/formatters/junit.py using junitparser library
+- [X] T053 [P] [US4] Implement JSON formatter in src/lint_lizard/formatters/json.py with structured schema (file paths, line numbers, rule IDs, severity)
+- [X] T054 [US4] Add --format CLI option in src/lint_lizard/cli.py (support multiple: console, junit, json)
+- [X] T055 [US4] Add --output-dir CLI option in src/lint_lizard/cli.py (default: ./lint-results, create if missing)
+- [X] T056 [US4] Implement output directory creation logic in orchestrator (mkdir if not exists, exit code 3 if fails per contracts)
+- [X] T057 [US4] Wire multiple formatters to orchestrator (execute all requested formats in parallel)
+- [X] T058 [US4] Write JUnit XML to {output-dir}/junit.xml and JSON to {output-dir}/results.json
+- [X] T059 [US4] Create integration test in tests/integration/test_formatters.py (validate JUnit XML schema, JSON schema)
+- [X] T060 [US4] Update .gitlab-ci.yml example with artifacts configuration (publish junit.xml to GitLab Test Reports)
 
 **Checkpoint**: User Story 4 complete - JUnit XML and JSON output functional for CI/CD consumption
 
@@ -161,19 +161,19 @@ Or enhance existing T024-T026 descriptions to explicitly mention "preserve linte
 
 **Purpose**: Improvements affecting multiple user stories, documentation, and final validation
 
-- [ ] T061 [P] Add --version flag to CLI in src/lint_lizard/cli.py (show Lint Lizard version and bundled linter versions)
-- [ ] T062 [P] Add --help auto-generation via Click decorators (ensure all options documented)
-- [ ] T063 [P] Implement comprehensive error messages for edge cases (no files found, missing linter binary, permission denied)
-- [ ] T064 [P] Add performance logging to orchestrator (track per-linter execution time, total runtime)
+- [X] T061 [P] Add --version flag to CLI in src/lint_lizard/cli.py (show Lint Lizard version and bundled linter versions)
+- [X] T062 [P] Add --help auto-generation via Click decorators (ensure all options documented)
+- [X] T063 [P] Implement comprehensive error messages for edge cases (no files found, missing linter binary, permission denied)
+- [X] T064 [P] Add performance logging to orchestrator (track per-linter execution time, total runtime)
 - [ ] T065 Validate Docker image size < 500MB per constitution constraint
 - [ ] T066 Validate Docker image RAM usage < 200MB per constitution constraint
 - [ ] T067 Validate typical execution < 2 minutes for 100 files per FR-011
 - [ ] T068 Run quickstart.md validation (execute all examples, verify they work)
-- [ ] T069 [P] Code cleanup and linting (run ruff on codebase, fix issues)
-- [ ] T070 [P] Update documentation with version pinning policy (quarterly review per research.md Decision 2)
-- [ ] T071 Final integration test: Run full pipeline on sample repository with all file types, all formats, both modes
-- [ ] T072 [P] Create clean sample repository in tests/fixtures/clean/ with valid Ansible/Bash/Markdown files
-- [ ] T073 Validate zero false positives: run Lint Lizard on clean samples, assert exit code 0 and zero issues
+- [X] T069 [P] Code cleanup and linting (run ruff on codebase, fix issues)
+- [X] T070 [P] Update documentation with version pinning policy (quarterly review per research.md Decision 2)
+- [X] T071 Final integration test: Run full pipeline on sample repository with all file types, all formats, both modes
+- [X] T072 [P] Create clean sample repository in tests/fixtures/clean/ with valid Ansible/Bash/Markdown files
+- [X] T073 Validate zero false positives: run Lint Lizard on clean samples, assert exit code 0 and zero issues
 
 ---
 
